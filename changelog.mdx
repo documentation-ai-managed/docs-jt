@@ -1,0 +1,144 @@
+---
+title: Changelog
+description: Track the evolution of Jt with detailed release notes on new features, improvements, and fixes.
+---
+
+## Stay Updated
+
+Jt evolves rapidly to help you manage project documentation efficiently. Review the latest releases below to see new features, improvements, and fixes. Each release includes migration guidance where needed.
+
+<Columns cols={3}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Get started with Jt basics.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up your first docs space.
+  </Card>
+  <Card title="Migration Guide" icon="settings" href="#migration">
+    Upgrade instructions.
+  </Card>
+</Columns>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added real-time collaboration for docs editing with multiple users.
+- Introduced custom themes using your brand color `{brandColor: '#3B82F6'}`.
+
+## Improvements
+
+- Enhanced search performance by `{>50%}` for large documentation spaces.
+
+## Bug Fixes
+
+- Fixed rendering issues with nested `{code blocks}` in MDX pages.
+- Resolved authentication errors during webhook integrations.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Support for API-driven doc updates via `https://api.example.com/v1/docs`.
+- Integrated version history with diff views.
+
+## Improvements
+
+- Optimized dashboard loading times to `{<100ms}`.
+
+## Bug Fixes
+
+- Corrected export failures for PDF and Markdown formats.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core documentation space creation and management.
+- MDX component support for rich pages.
+
+## Breaking Changes
+
+- Updated auth to use `{API_KEY}` header instead of query params.
+
+## Initial Setup
+
+- Basic user authentication and project organization.
+
+</Update>
+
+## Upgrading Jt
+
+Follow these steps to upgrade your Jt installation. Always back up your documentation space first.
+
+<Callout kind="alert">
+  Review breaking changes in each release before upgrading.
+</Callout>
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+    Export your docs via the dashboard at `https://dashboard.example.com/export`.
+  </Step>
+  <Step title="Update Package" icon="package">
+    Use your preferred package manager.
+
+    <CodeGroup tabs="npm,yarn,pnpm">
+      ````bash
+      npm install jt@latest
+      ````
+
+      ````bash
+      yarn add jt@latest
+      ````
+
+      ````bash
+      pnpm add jt@latest
+      ````
+    </CodeGroup>
+  </Step>
+  <Step title="Restart Services" icon="refresh-cw">
+    Run `jt restart` or restart your hosting environment.
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Check `https://dashboard.example.com` for the new version.
+  </Step>
+</Steps>
+
+## Migration Notes
+
+<Expandable title="v1.0.0 to v1.1.0" default-open="true">
+
+If upgrading from v1.0.0, update your API calls:
+
+```javascript
+// Old
+fetch('https://api.example.com/docs?token=YOUR_TOKEN')
+
+// New
+fetch('https://api.example.com/docs', {
+  headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+})
+```
+
+</Expandable>
+
+<Expandable title="v1.1.0 to v1.2.0">
+
+No breaking changes. Enable new features in your config:
+
+```json
+{
+  "collaboration": true,
+  "theme": { "brandColor": "#3B82F6" }
+}
+```
+
+</Expandable>
+
+<Callout kind="tip">
+  Subscribe to updates at `https://dashboard.example.com/notifications` to stay informed.
+</Callout>

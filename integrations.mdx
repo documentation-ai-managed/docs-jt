@@ -1,0 +1,170 @@
+---
+title: Integrations
+description: Extend Jt's functionality by connecting it with third-party tools and services for a seamless workflow.
+---
+
+## Overview
+
+Connect Jt to your favorite tools to automate workflows, sync data, and enhance productivity. Jt supports native integrations with popular services, webhooks for real-time updates, content imports from external sources, and a flexible API for custom connections. Start with pre-built integrations or build your own to fit your needs.
+
+<Callout kind="tip">
+  Review Jt's [security guidelines](/authentication#security-best-practices) before setting up integrations to protect your data.
+</Callout>
+
+## Popular Integrations
+
+Jt offers seamless connections to essential tools. Use these to sync repositories, send notifications, or automate tasks without custom code.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://github.com/marketplace" target="_blank">
+    Sync repositories, track issues, and automate PR workflows directly from Jt.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="https://slack.com/apps" target="_blank">
+    Receive real-time notifications and trigger actions from Slack channels.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com/apps" target="_blank">
+    Build no-code automations connecting Jt to 5000+ apps.
+  </Card>
+</Columns>
+
+## Setting Up Webhooks
+
+Webhooks enable Jt to push events to your services in real time, such as new document updates or user actions.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to your Jt dashboard at `https://dashboard.example.com/webhooks`.
+    
+    Click "New Webhook" and enter your endpoint URL.
+  </Step>
+  <Step title="Configure Events" icon="settings">
+    Select events like `document.updated` or `user.invited`.
+    
+    Add optional filters, such as project IDs.
+  </Step>
+  <Step title="Test and Activate" icon="play">
+    Send a test payload to verify delivery.
+    
+    Toggle the webhook active to start receiving events.
+  </Step>
+</Steps>
+
+Verify payloads with this example:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const express = require('express');
+  const app = express();
+  app.use(express.json());
+
+  app.post('/jt-webhook', (req, res) => {
+    console.log('Event:', req.body.event);
+    console.log('Data:', req.body.data);
+    res.status(200).send('OK');
+  });
+
+  app.listen(3000, () => console.log('Webhook listener on port 3000'));
+  ```
+  ```python
+  from flask import Flask, request, jsonify
+
+  app = Flask(__name__)
+
+  @app.route('/jt-webhook', methods=['POST'])
+  def webhook():
+      data = request.json
+      print(f"Event: {data['event']}")
+      print(f"Data: {data['data']}")
+      return jsonify({'status': 'OK'}), 200
+
+  if __name__ == '__main__':
+      app.run(port=3000)
+  ```
+</CodeGroup>
+
+## Importing External Content
+
+Import data from CSV files, APIs, or databases to populate your Jt projects quickly.
+
+<Tabs>
+  <Tab title="CSV Import" icon="file-text">
+    Upload a CSV file via the dashboard.
+    
+    Map columns to Jt fields like `title`, `content`, and `tags`.
+    
+    <Image
+      src="https://via.placeholder.com/800x400?text=CSV+Import+Screenshot"
+      alt="Jt CSV import interface showing column mapping"
+      width="800"
+      height="400"
+    />
+  </Tab>
+  <Tab title="API Import" icon="cloud">
+    Use the import endpoint with your data source.
+    
+    ```bash
+    curl -X POST https://api.example.com/v1/import \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "source": "https://your-api.com/data",
+        "format": "json"
+      }'
+    ```
+  </Tab>
+</Tabs>
+
+## API Usage for Custom Connections
+
+Build bespoke integrations using Jt's REST API. Authenticate with your API key and use standard HTTP methods.
+
+<ParamField path="projectId" param-type="string" required="true">
+  The unique project identifier.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token: `Bearer YOUR_API_KEY`.
+</ParamField>
+
+Connect a custom service:
+
+<Request tabs="JavaScript,cURL">
+  ````javascript
+  const response = await fetch('https://api.example.com/v1/integrations/connect', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      service: 'custom',
+      config: { endpoint: 'https://your-service.com' }
+    })
+  });
+  const data = await response.json();
+  console.log(data);
+  ````
+  ````bash
+  curl -X POST https://api.example.com/v1/integrations/connect \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "service": "custom",
+      "config": { "endpoint": "https://your-service.com" }
+    }'
+  ````
+</Request>
+
+<Response tabs="200">
+  ````json
+  {
+    "success": true,
+    "integrationId": "int_abc123",
+    "status": "active"
+  }
+  ````
+</Response>
+
+<Callout kind="alert">
+  Store API keys securely and rotate them regularly. Never expose them in client-side code.
+</Callout>

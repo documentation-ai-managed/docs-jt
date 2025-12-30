@@ -1,0 +1,143 @@
+---
+title: Core Features
+description: Discover the main capabilities of Jt for effective documentation management and team collaboration.
+---
+
+## Overview
+
+Jt empowers you to create, organize, and collaborate on documentation seamlessly. You manage projects with intuitive tools for editing, structuring content, sharing with teams, and tracking changes over time. Key capabilities include rich text editing, flexible organization, real-time collaboration, and robust version control.
+
+<Columns cols={2}>
+  <Card title="Create & Edit" icon="edit-3" href="#document-creation">
+    Build documents with markdown, rich text, and embeds.
+  </Card>
+  <Card title="Organize Content" icon="folder" href="#organization">
+    Use folders and tags for easy navigation.
+  </Card>
+  <Card title="Collaborate" icon="users" href="#collaboration">
+    Share, comment, and co-edit in real time.
+  </Card>
+  <Card title="Track Changes" icon="git-branch" href="#version-history">
+    Review revisions and restore previous versions.
+  </Card>
+</Columns>
+
+## Document Creation and Editing
+
+Start new documents quickly and edit with powerful tools. Jt supports markdown, WYSIWYG editing, and code blocks for technical content.
+
+<Steps>
+  <Step title="Create Document" icon="plus">
+    Click the `New Document` button in your workspace.
+    
+    Select a template or start blank.
+  </Step>
+  <Step title="Edit Content" icon="edit">
+    Use the editor toolbar for formatting.
+    
+````markdown
+# Welcome to Jt
+
+## Quick Start
+
+- Install Jt CLI: `npm install -g jt`
+- Create project: `jt init my-docs`
+- Edit `README.md` with real-time preview.
+````
+  </Step>
+  <Step title="Add Media" icon="image">
+    Drag and drop images or embed videos.
+    
+    Supported formats: PNG, JPG, MP4.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable live preview with `Cmd + P` (`Ctrl + P` on Windows) for instant rendering.
+</Callout>
+
+## Organization with Folders and Tags
+
+Keep your documentation structured using folders for hierarchy and tags for cross-referencing.
+
+<Tabs>
+  <Tab title="Folders" icon="folder">
+    Create nested folders to mirror your project structure.
+    
+    ```
+    docs/
+    ├── api/
+    │   └── endpoints.md
+    ├── guides/
+    │   └── quickstart.md
+    └── README.md
+    ```
+    
+    Drag documents between folders effortlessly.
+  </Tab>
+  <Tab title="Tags" icon="tag">
+    Assign multiple tags like `api`, `internal`, `draft`.
+    
+    Filter views: `@api` shows all API-related docs.
+    
+    <Image
+      src="https://via.placeholder.com/600x300?text=Tag+Filter+View"
+      alt="Jt tag filter interface"
+      width="600"
+      height="300"
+    />
+  </Tab>
+</Tabs>
+
+## Collaboration and Sharing Options
+
+Invite team members and share docs securely. Jt offers granular permissions and real-time editing.
+
+<CodeGroup tabs="Invite,Public Link,Embed">
+  ```javascript
+  // API to invite collaborator
+  await jt.inviteUser({
+    docId: 'doc_123',
+    email: 'team@company.com',
+    role: 'editor'
+  });
+  ```
+  ```bash
+  # Generate public read-only link
+  jt share doc_123 --public --view-only
+  # Output: https://jt.example.com/docs/doc_123
+  ```
+  ```html
+  <!-- Embed in your site -->
+  <iframe src="https://jt.example.com/embed/doc_123" width="100%" height="600"></iframe>
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Permissions" default-open="false">
+  Set roles: `viewer`, `editor`, `admin`. Use workspace-level access for teams.
+</Expandable>
+
+## Version History and Revisions
+
+Jt automatically saves versions, letting you track changes and revert if needed.
+
+```mermaid
+graph TD
+    A[Create Doc] --> B[Edit v1.0]
+    B --> C[Collaborate v1.1]
+    C --> D[Publish v1.2]
+    D --> E[View History]
+    E --> F[Restore v1.0]
+```
+
+<Callout kind="info">
+  Access history via the `History` panel. Compare diffs side-by-side.
+</Callout>
+
+| Action | Shortcut | Description |
+|--------|----------|-------------|
+| View History | `Cmd + H` | Open revision timeline |
+| Compare Versions | Click diff icon | Side-by-side changes |
+| Restore Version | Select & Restore | Revert to previous state |
+
+These features make Jt your go-to for scalable documentation workflows. Explore [quickstart](/quickstart) to get started.
